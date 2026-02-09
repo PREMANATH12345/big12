@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8b1111;
+  --color-accent: #c6ab92;
+  --color-indigo: #08106d;
+  --color-soft-pearl: #f1f2ed;
+  --color-warm-sand: #c6ab92;
+
+  --color-bg-dark: #08106d;
+  --color-card-bg: #f8f8f8;
+
+  --font-heading: "Garet", "Outfit", "Playfair Display", serif;
+  --font-body: "Open Sauce", "Inter", sans-serif;
+}
+
+@layer base {
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  body {
+    @apply bg-white text-indigo font-body antialiased;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading tracking-tight text-indigo;
+  }
+}
+
+@layer utilities {
+  .text-shadow-premium {
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-md border border-indigo/10 rounded-xl hover:bg-white/80 transition-all duration-300 shadow-md;
+  }
+
+  /* Animations kept same */
+  .animate-float-slow {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-float-random {
+    animation: float-random 10s ease-in-out infinite alternate;
+  }
+
+  .animate-spin-slow {
+    animation: spin 8s linear infinite;
+  }
+
+  .animate-reverse-spin {
+    animation: spin 10s linear infinite reverse;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-orbit-1 {
+    animation: orbit1 5s linear infinite;
+  }
+
+  .perspective-\[1000px\] {
+    perspective: 1000px;
+  }
+
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+
+  /* Enforce consistent curvy edges for cards */
+  .card-curvy {
+    @apply rounded-[2.5rem];
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-random {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(30px, -30px) rotate(10deg);
+  }
+}
+
+@keyframes orbit1 {
+  0% {
+    transform: rotate(0deg) translateX(100px) rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  }
+}
+
+/* MASKED TEXT ANIMATION */
+/* MASKED TEXT ANIMATION */
+.masked-text {
+  font-size: inherit;
+  font-weight: 900;
+  color: transparent !important;
+
+  /* Create a gradient background using brand colors (Indigo and Primary) */
+  background-image: linear-gradient(45deg,
+      var(--color-indigo) 0%,
+      var(--color-primary) 25%,
+      var(--color-indigo) 50%,
+      var(--color-primary) 75%,
+      var(--color-indigo) 100%);
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  /* Animate larger background size to create movement */
+  animation: shimmer-text 3s linear infinite;
+
+  display: inline-block;
+}
+
+@keyframes shimmer-text {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes animate-background {
+  0% {
+    background-position: 0 50%;
+  }
+
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+/* MARQUEE Styles from Request */
+.marquee-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.marquee-inner {
+  width: 400px;
+  height: 250px;
+  line-height: 250px;
+  font-size: 3rem;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Left Panel */
+.marquee-inner:first-child {
+  background-color: var(--color-primary);
+  color: #fff;
+  transform-origin: right;
+  transform: rotateY(-20deg);
+  box-shadow: inset -20px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Right Panel */
+.marquee-inner:last-child {
+  background-color: #8c0018;
+  color: var(--color-accent);
+  transform-origin: left;
+  transform: rotateY(20deg);
+  box-shadow: inset 20px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.marquee-inner span {
+  position: absolute;
+  animation: marquee-scroll 12s linear infinite;
+  /* Slower */
+  display: inline-block;
+  will-change: transform;
+  left: 100%;
+  /* Start off-screen right */
+}
+
+/* Left panel text offset */
+.marquee-inner:first-child span {
+  animation-delay: -6s;
+  /* Halfway */
+}
+
+@keyframes marquee-scroll {
+  0% {
+    left: 100%;
+  }
+
+  100% {
+    left: -200%;
+    /* Go far enough */
+  }
+}
